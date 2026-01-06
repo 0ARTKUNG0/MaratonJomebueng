@@ -1,5 +1,5 @@
 const express = require('express');
-require('dotenv').config();
+require('dotenv').config({ path: '../.env' });
 const mongoose = require('mongoose');
 const cors = require('cors');
 
@@ -38,6 +38,8 @@ app.use('/api/v1/runner', runnerRouter);
 app.use('/api/v1/shipping', shippingRouter);
 app.use('/api/v1/registration', registrationRouter);
 app.use('/api/v1/payment', paymentRouter);
+app.use('/api/v1/race-category', require('./router/race_category.router'));
+app.use('/api/v1/age-group', require('./router/age_group.router'));
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
