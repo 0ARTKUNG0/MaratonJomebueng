@@ -2,6 +2,7 @@ const express = require('express');
 require('dotenv').config();
 const mongoose = require('mongoose');
 const cors = require('cors');
+
 const PORT = process.env.PORT;
 const DB_URL = process.env.DB_URL;
 const BASE_URL = process.env.BASE_URL;
@@ -15,17 +16,23 @@ app.get('/', (req, res) => {
 });
 
 //connect to mongoDB
-if(!DB_URL){
+if (!DB_URL) {
     console.error("MongoDB URL is missing. Please set it in your .env file.");
     process.exit(1);
-}else{
+} else {
     mongoose.connect(DB_URL)
-    .then(() => {
-        console.log("Connected to MongoDB successfully");
-    })
-    .catch((err) => {
-        console.error("MongoDB connection error", err.message);
-    });
+        .then(() => {
+            console.log("Connected to MongoDB successfully");
+        })
+        .catch((err) => {
+            console.error("MongoDB connection error", err.message);
+        });
 }
 
+const runnerRouter = require('./router/runner.router');
+app.use('/api/v1/runner', runnerRouter);
+
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
 
