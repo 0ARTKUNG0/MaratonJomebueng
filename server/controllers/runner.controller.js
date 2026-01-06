@@ -23,7 +23,7 @@ exports.registerRunner = async (req, res) => {
                 is_disabled: false
             })
             await newRunner.save();
-            res.status(201).json({ message: 'Runner registered successfully' });
+            res.status(201).json(newRunner);
         } catch (error) {
             res.status(500).json({ message: error.message || 'Error processing request' });
         }

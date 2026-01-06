@@ -30,7 +30,14 @@ if (!DB_URL) {
 }
 
 const runnerRouter = require('./router/runner.router');
+const shippingRouter = require('./router/shipping.router');
+const registrationRouter = require('./router/registration.router');
+const paymentRouter = require('./router/payment.router');
+
 app.use('/api/v1/runner', runnerRouter);
+app.use('/api/v1/shipping', shippingRouter);
+app.use('/api/v1/registration', registrationRouter);
+app.use('/api/v1/payment', paymentRouter);
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
