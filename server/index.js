@@ -33,11 +33,13 @@ const runnerRouter = require('./router/runner.router');
 const shippingRouter = require('./router/shipping.router');
 const registrationRouter = require('./router/registration.router');
 const paymentRouter = require('./router/payment.router');
+const priceRateRouter = require("./router/price_rate.router");
 
 app.use('/api/v1/runner', runnerRouter);
 app.use('/api/v1/shipping', shippingRouter);
 app.use('/api/v1/registration', registrationRouter);
 app.use('/api/v1/payment', paymentRouter);
+app.use('/api/v1/price-rate', priceRateRouter);
 app.use('/api/v1/race-category', require('./router/race_category.router'));
 app.use('/api/v1/age-group', require('./router/age_group.router'));
 
